@@ -1,0 +1,84 @@
+<!-- ... existing code ... -->
+      <!-- Экран 1: Главная страница меню -->
+      <div id="menu-home" class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="space-y-4">
+          <div class="space-y-2.5">
+            <button id="menu-btn-coach" class="btn-brilliant w-full py-3.5 rounded-xl text-base font-extrabold tracking-wide flex items-center justify-center gap-2">
+              <span>🎓</span> Играть с тренером
+            </button>
+            <button id="menu-btn-play" class="btn-chess-green w-full py-3.5 rounded-xl text-base font-extrabold tracking-wide flex items-center justify-center gap-2">
+              <span>▶</span> Играть
+            </button>
+            <div class="grid grid-cols-3 gap-2">
+              <button id="menu-btn-skins" class="btn-chess-dark py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                <span>🎨</span> Скины
+              </button>
+              <button id="menu-btn-leaderboard" class="btn-chess-dark py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                <span>🏅</span> Лидеры
+              </button>
+              <button id="menu-btn-account-card" class="btn-chess-dark py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                <span>👤</span> Аккаунт
+              </button>
+            </div>
+            <button id="menu-btn-brilliant" class="btn-chess-dark w-full py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-[#26c2a3]">
+              <span>!!</span> Бриллиантовый сценарий
+            </button>
+          </div>
+
+          <!-- Панель выбора режима, открывающаяся после нажатия кнопки «Играть» -->
+<!-- ... existing code ... -->
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#3a3733]/70">
+          <span id="coach-tip-note" class="text-[11px] text-[#9b9894] truncate">Тренер на связи: слежу за ходом партии</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-coach-undo" class="btn-chess-dark px-2.5 py-1 rounded text-[11px] font-bold text-[#f7c631]">
+              ↩ Откатить ход
+            </button>
+            <button type="button" id="btn-coach-guide" class="btn-chess-dark px-2.5 py-1 rounded text-[11px] font-bold">
+              ? Шкала
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- СОДЕРЖИМОЕ ВКЛАДКИ: ПАРТИЯ -->
+<!-- ... existing code ... -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btn-flip" class="btn-chess-dark py-2 rounded text-xs font-semibold">↻ Перевернуть</button>
+          <button id="btn-play-with-coach" class="btn-brilliant py-2 rounded font-bold text-xs tracking-wide">
+            🎓 С тренером
+          </button>
+          <button id="btn-new-game" class="btn-chess-green py-2 rounded font-bold text-xs tracking-wide">
+            Новая партия
+          </button>
+        </div>
+      </div>
+
+      <!-- СОДЕРЖИМОЕ ВКЛАДКИ: АНАЛИЗ (GAME REVIEW) -->
+<!-- ... existing code ... -->
+function startCoachGameFromAnyScreen() {
+  coachModeActive = true;
+  const selectMode = document.getElementById('select-mode');
+  if (selectMode) selectMode.value = 'bot';
+  const diffWrap = document.getElementById('difficulty-wrap');
+  if (diffWrap) diffWrap.classList.remove('hidden');
+  const nameTop = document.getElementById('name-top');
+  if (nameTop) nameTop.textContent = 'Тренер · Бот';
+  const avatarTop = document.getElementById('avatar-top');
+  if (avatarTop) avatarTop.textContent = '🎓';
+  if (typeof updateBotRatingLabel === 'function') updateBotRatingLabel();
+  if (typeof startNewGame === 'function') startNewGame();
+  if (typeof updateCoachCard === 'function') {
+    updateCoachCard(
+      'best',
+      'Привет! Начинаем партию с тренером. Я буду говорить на русском после каждого хода и дам шанс откатить ход, если сделаешь зевок!',
+      0
+    );
+  }
+  if (typeof closeMenu === 'function') closeMenu();
+}
+
+const menuBtnCoach = document.getElementById('menu-btn-coach');
+if (menuBtnCoach) menuBtnCoach.onclick = startCoachGameFromAnyScreen;
+
+const btnPlayWithCoach = document.getElementById('btn-play-with-coach');
+if (btnPlayWithCoach) btnPlayWithCoach.onclick = startCoachGameFromAnyScreen;
